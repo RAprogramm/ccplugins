@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Claude Code plugin documentation
+    url: https://code.claude.com/docs/en/plugins/create-marketplace
+    about: Official documentation for Claude Code marketplaces and plugins.
+  - name: Marketplace reference
+    url: https://code.claude.com/docs/en/plugins/marketplace-reference
+    about: Schema and field reference for marketplace.json.
