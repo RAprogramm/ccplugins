@@ -8,6 +8,7 @@
   <meta property="og:title" content="RAprogramm / ccplugins">
   <meta property="og:description" content="Personal Claude Code plugin marketplace. Add once, install plugins by name.">
   <meta property="og:image" content="https://raprogramm.github.io/ccplugins/assets/social-preview.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0b0f14">
   <style>
     :root {
@@ -42,35 +43,13 @@
     code, pre, .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
-    .wrap {
-      width: min(var(--max), calc(100% - 48px));
-      margin: 0 auto;
-    }
-    .topbar {
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .topbar .wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand {
-      color: var(--text);
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { padding: 24px 0; color: var(--muted); font-size: 14px; }
+    .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { color: var(--text); font-weight: 600; letter-spacing: 0.01em; }
     .brand span { color: var(--muted); font-weight: 400; }
-    .toplinks {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .hero {
-      padding: 40px 0 28px;
-    }
+    .toplinks { display: flex; gap: 18px; flex-wrap: wrap; }
+    .hero { padding: 40px 0 28px; }
     .eyebrow {
       display: inline-block;
       color: var(--accent);
@@ -86,22 +65,12 @@
       letter-spacing: -0.03em;
       max-width: 900px;
     }
-    .hero p {
-      margin: 22px 0 0;
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 19px;
-    }
-    .hero-actions {
-      margin-top: 30px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .hero p { margin: 22px 0 0; max-width: 720px; color: var(--muted); font-size: 19px; }
+    .hero-actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
     .button {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       padding: 12px 18px;
       border-radius: 12px;
@@ -113,40 +82,20 @@
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
-    .button:hover {
-      transform: translateY(-1px);
-      border-color: #36506a;
-      text-decoration: none;
-    }
-    .button.primary {
-      background: #13222a;
-      border-color: #2a4a52;
-      color: #dff8f4;
-    }
+    .button:hover { transform: translateY(-1px); border-color: #36506a; text-decoration: none; }
+    .button.primary { background: #13222a; border-color: #2a4a52; color: #dff8f4; }
+    .button.small { padding: 10px 14px; font-size: 13px; }
     .panel {
       background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0)), var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
-    .command-panel {
-      margin-top: 34px;
-      padding: 22px;
-    }
-    .panel-label {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .command-row {
-      display: flex;
-      gap: 12px;
-      align-items: stretch;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
+    .command-panel { margin-top: 34px; padding: 22px; }
+    .panel-label { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .command-row { display: flex; gap: 12px; align-items: stretch; justify-content: space-between; flex-wrap: wrap; }
     .command {
-      flex: 1 1 420px;
+      flex: 1 1 320px;
       margin: 0;
       padding: 16px 18px;
       background: var(--code);
@@ -158,64 +107,16 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .copy {
-      min-width: 112px;
-      justify-content: center;
-    }
-    .section {
-      padding: 34px 0;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    h2 {
-      margin: 0;
-      font-size: 28px;
-      letter-spacing: -0.02em;
-    }
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 620px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .card {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .plugin-name {
-      margin: 0;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-    .plugin-desc {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .meta {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .copy { min-width: 112px; justify-content: center; }
+    .section { padding: 34px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 620px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .plugin-name { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .plugin-desc { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill {
       display: inline-flex;
       padding: 5px 10px;
@@ -225,31 +126,27 @@
       color: #b8c8d8;
       font-size: 12px;
     }
-    .pill.accent {
-      color: #c8f3ec;
-      border-color: #294845;
-      background: #10201f;
+    .pill.accent { color: #c8f3ec; border-color: #294845; background: #10201f; }
+    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .source-link { color: var(--muted); font-size: 14px; word-break: break-word; }
+    .details {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
     }
-    .source-link {
-      color: var(--muted);
+    .details summary {
+      cursor: pointer;
+      color: #c9d7e5;
       font-size: 14px;
-      word-break: break-word;
+      font-weight: 600;
+      user-select: none;
     }
-    .card .command {
-      font-size: 14px;
-      padding: 14px 16px;
-    }
-    .card .copy {
-      min-width: 96px;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .step {
-      padding: 22px;
-    }
+    .details summary:hover { color: var(--text); }
+    .details-body { margin-top: 14px; display: grid; gap: 12px; }
+    .command-block .panel-label { margin-bottom: 8px; }
+    .card .command { font-size: 14px; padding: 14px 16px; }
+    .card .copy { min-width: 96px; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .step { padding: 22px; }
     .step-num {
       width: 32px;
       height: 32px;
@@ -264,38 +161,12 @@
       font-size: 14px;
       margin-bottom: 14px;
     }
-    .step h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-    .step p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .footer {
-      padding: 28px 0 48px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .footer .wrap {
-      border-top: 1px solid var(--line);
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .status {
-      color: var(--muted);
-      font-size: 14px;
-      padding: 18px 0;
-    }
+    .step h3 { margin: 0 0 8px; font-size: 18px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    .footer .wrap { border-top: 1px solid var(--line); padding-top: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .status { color: var(--muted); font-size: 14px; padding: 18px 0; }
     @media (max-width: 860px) {
       .grid, .steps { grid-template-columns: 1fr; }
       .hero { padding-top: 18px; }
@@ -413,42 +284,21 @@
 
     function sourceLink(source) {
       if (!source) return "";
-      if (typeof source === "string") {
-        return source;
-      }
-      if (source.source === "github" && source.repo) {
-        return "https://github.com/" + source.repo;
-      }
-      if (source.source === "url" && source.url) {
-        return source.url;
-      }
-      if (source.source === "git-subdir" && source.url) {
-        return source.url;
-      }
-      if (source.url) {
-        return source.url;
-      }
+      if (typeof source === "string") return source;
+      if (source.source === "github" && source.repo) return "https://github.com/" + source.repo;
+      if (source.source === "url" && source.url) return source.url;
+      if (source.source === "git-subdir" && source.url) return source.url;
+      if (source.url) return source.url;
       return "";
     }
 
     function sourceLabel(source) {
       if (!source) return "Source unavailable";
-      if (typeof source === "string") {
-        return source;
-      }
-      if (source.source === "github" && source.repo) {
-        return source.repo;
-      }
-      if (source.source === "git-subdir" && source.url) {
-        const path = source.path ? " / " + source.path : "";
-        return source.url + path;
-      }
-      if (source.source === "npm" && source.package) {
-        return source.package;
-      }
-      if (source.url) {
-        return source.url;
-      }
+      if (typeof source === "string") return source;
+      if (source.source === "github" && source.repo) return source.repo;
+      if (source.source === "git-subdir" && source.url) return source.url + (source.path ? " / " + source.path : "");
+      if (source.source === "npm" && source.package) return source.package;
+      if (source.url) return source.url;
       return source.source || "Source";
     }
 
@@ -469,23 +319,17 @@
         document.body.removeChild(area);
         button.textContent = "Copied";
       }
-      window.setTimeout(() => {
-        button.textContent = original;
-      }, 1400);
+      window.setTimeout(() => { button.textContent = original; }, 1400);
     }
 
     function wireCopyButtons() {
       document.querySelectorAll("[data-copy-target]").forEach((button) => {
+        if (button.dataset.bound === "true") return;
+        button.dataset.bound = "true";
         button.addEventListener("click", () => {
           const target = document.getElementById(button.dataset.copyTarget);
           if (!target) return;
           copyText(target.textContent.trim(), button);
-        });
-      });
-
-      document.querySelectorAll("[data-copy-text]").forEach((button) => {
-        button.addEventListener("click", () => {
-          copyText(button.dataset.copyText, button);
         });
       });
     }
@@ -494,7 +338,12 @@
       const name = escapeHtml(plugin.name || "unnamed-plugin");
       const description = escapeHtml(plugin.description || "No description provided.");
       const install = "/plugin install " + (plugin.name || "plugin") + "@" + marketplaceName;
-      const installId = "install-" + (plugin.name || "plugin").replace(/[^a-z0-9-_]/gi, "-");
+      const update = "claude plugin update " + (plugin.name || "plugin") + "@" + marketplaceName;
+      const remove = "/plugin uninstall " + (plugin.name || "plugin") + "@" + marketplaceName;
+      const safeId = (plugin.name || "plugin").replace(/[^a-z0-9-_]/gi, "-");
+      const installId = "install-" + safeId;
+      const updateId = "update-" + safeId;
+      const removeId = "remove-" + safeId;
       const link = sourceLink(plugin.source);
       const label = escapeHtml(sourceLabel(plugin.source));
       const tags = Array.isArray(plugin.tags) ? plugin.tags : [];
@@ -503,25 +352,45 @@
         const cls = tag === plugin.category ? "pill accent" : "pill";
         return '<span class="' + cls + '">' + escapeHtml(tag) + "</span>";
       }).join("");
-
       const sourceMarkup = link
-        ? '<a class="source-link" href="' + escapeHtml(link) + '" target="_blank" rel="noreferrer noopener">' + label + "</a>"
-        : '<span class="source-link">' + label + "</span>";
+        ? '<a class="button small" href="' + escapeHtml(link) + '" target="_blank" rel="noreferrer noopener">Open repository</a>'
+        : '';
+      const sourceLabelMarkup = '<span class="source-link">' + label + "</span>";
 
       return '' +
         '<article class="panel card">' +
-          '<div class="card-top">' +
-            '<div>' +
-              '<h3 class="plugin-name">' + name + '</h3>' +
-              '<p class="plugin-desc">' + description + '</p>' +
-            '</div>' +
+          '<div>' +
+            '<h3 class="plugin-name">' + name + '</h3>' +
+            '<p class="plugin-desc">' + description + '</p>' +
           '</div>' +
           (pills ? '<div class="meta">' + pills + '</div>' : '') +
-          sourceMarkup +
-          '<div class="command-row">' +
-            '<pre class="command" id="' + escapeHtml(installId) + '">' + escapeHtml(install) + '</pre>' +
-            '<button class="button copy" data-copy-target="' + escapeHtml(installId) + '" type="button">Copy</button>' +
+          '<div class="card-actions">' + sourceMarkup + sourceLabelMarkup + '</div>' +
+          '<div class="command-block">' +
+            '<div class="panel-label">Install</div>' +
+            '<div class="command-row">' +
+              '<pre class="command" id="' + escapeHtml(installId) + '">' + escapeHtml(install) + '</pre>' +
+              '<button class="button copy" data-copy-target="' + escapeHtml(installId) + '" type="button">Copy</button>' +
+            '</div>' +
           '</div>' +
+          '<details class="details">' +
+            '<summary>More commands</summary>' +
+            '<div class="details-body">' +
+              '<div class="command-block">' +
+                '<div class="panel-label">Update</div>' +
+                '<div class="command-row">' +
+                  '<pre class="command" id="' + escapeHtml(updateId) + '">' + escapeHtml(update) + '</pre>' +
+                  '<button class="button copy" data-copy-target="' + escapeHtml(updateId) + '" type="button">Copy</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="command-block">' +
+                '<div class="panel-label">Uninstall</div>' +
+                '<div class="command-row">' +
+                  '<pre class="command" id="' + escapeHtml(removeId) + '">' + escapeHtml(remove) + '</pre>' +
+                  '<button class="button copy" data-copy-target="' + escapeHtml(removeId) + '" type="button">Copy</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
         '</article>';
     }
 
@@ -531,23 +400,16 @@
       const description = document.getElementById("marketplace-description");
       try {
         const response = await fetch(MARKETPLACE_PATH, { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
+        if (!response.ok) throw new Error("HTTP " + response.status);
         const marketplace = await response.json();
         const plugins = Array.isArray(marketplace.plugins) ? marketplace.plugins : [];
         const marketplaceName = marketplace.name || FALLBACK_MARKETPLACE;
-
-        if (marketplace.description) {
-          description.textContent = marketplace.description;
-        }
-
+        if (marketplace.description) description.textContent = marketplace.description;
         if (plugins.length === 0) {
           status.textContent = "No plugins published yet.";
           grid.innerHTML = "";
           return;
         }
-
         status.textContent = plugins.length + (plugins.length === 1 ? " plugin available" : " plugins available");
         grid.innerHTML = plugins.map((plugin) => pluginCard(plugin, marketplaceName)).join("");
         wireCopyButtons();
