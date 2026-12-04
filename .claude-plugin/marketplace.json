@@ -12,6 +12,14 @@
         "repo": "RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo"
       },
       "description": "Run and manage the Halogen Flash server from Claude Code: status, start, stop, restart, switch, download, delete"
+    },
+    {
+      "name": "rustmanifest-review",
+      "source": {
+        "source": "github",
+        "repo": "RAprogramm/RustManifest"
+      },
+      "description": "Fact-based Rust code review with the RustManifest engine"
     }
   ]
 }

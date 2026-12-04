@@ -4,7 +4,7 @@ Personal Claude Code plugin marketplace. Add once, install plugins by name.
 
 [![Marketplace](https://img.shields.io/badge/Claude_Code-Marketplace-111111?style=flat-square)](https://code.claude.com/docs/en/plugins/create-marketplace)
 [![Validate Marketplace](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml/badge.svg)](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml)
-[![Plugins](https://img.shields.io/badge/plugins-1-2ea44f?style=flat-square)](#available-plugins)
+[![Plugins](https://img.shields.io/badge/plugins-2-2ea44f?style=flat-square)](#available-plugins)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
 ## Quick Start
@@ -29,6 +29,7 @@ Install a plugin:
 | Plugin | Description | Source |
 | --- | --- | --- |
 | `halogen` | Run and manage the Halogen Flash server from Claude Code: status, start, stop, restart, switch, download, delete | [`RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo`](https://github.com/RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo) |
+| `rustmanifest-review` | Fact-based Rust code review with the RustManifest engine | [`RAprogramm/RustManifest`](https://github.com/RAprogramm/RustManifest) |
 
 ## Install Halogen
 
