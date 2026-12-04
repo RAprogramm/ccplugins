@@ -1,0 +1,5 @@
+# Marketplace catalog changes require owner review.
+/.claude-plugin/marketplace.json @RAprogramm
+/.github/ @RAprogramm
+/README.md @RAprogramm
+/CONTRIBUTING.md @RAprogramm

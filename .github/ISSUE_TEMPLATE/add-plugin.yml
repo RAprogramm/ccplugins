@@ -1,0 +1,80 @@
+name: Add plugin
+description: Request a new plugin entry in the RAprogramm marketplace
+title: "plugin: <plugin-name>"
+labels:
+  - plugin
+  - marketplace
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Provide the details for a plugin you want to add to the marketplace.
+
+  - type: input
+    id: plugin_name
+    attributes:
+      label: Plugin name
+      description: The plugin name as declared in the plugin's own plugin.json.
+      placeholder: halogen
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: GitHub repository in owner/repo form, or a full git URL.
+      placeholder: RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Source type
+      options:
+        - github
+        - git-subdir
+        - url
+        - npm
+        - archive
+    validations:
+      required: true
+
+  - type: input
+    id: path
+    attributes:
+      label: Subdirectory path
+      description: Required only for git-subdir sources.
+      placeholder: path/to/plugin
+    validations:
+      required: false
+
+  - type: input
+    id: ref
+    attributes:
+      label: Ref
+      description: Optional branch, tag, or full commit SHA.
+      placeholder: main
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Short description shown in the marketplace catalog.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The plugin repository is accessible to intended users.
+          required: true
+        - label: The plugin has a valid Claude Code plugin structure.
+          required: true
+        - label: The marketplace entry name matches the plugin manifest name.
+          required: true

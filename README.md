@@ -3,6 +3,7 @@
 Personal Claude Code plugin marketplace. Add once, install plugins by name.
 
 [![Marketplace](https://img.shields.io/badge/Claude_Code-Marketplace-111111?style=flat-square)](https://code.claude.com/docs/en/plugins/create-marketplace)
+[![Validate Marketplace](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml/badge.svg)](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml)
 [![Plugins](https://img.shields.io/badge/plugins-1-2ea44f?style=flat-square)](#available-plugins)
 [![Validate](https://img.shields.io/badge/manifest-marketplace.json-0969da?style=flat-square)](.claude-plugin/marketplace.json)
 
@@ -49,7 +50,7 @@ The marketplace catalog is intentionally lightweight. Plugins can live in this r
 
 ## Adding a Plugin Entry
 
-Each entry in `.claude-plugin/marketplace.json` needs at least `name` and `source`.
+Each entry in `.claude-plugin/marketplace.json` needs at least `name` and `source`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full submission checklist.
 
 External GitHub repository:
 
