@@ -1,8 +1,6 @@
-# RAprogramm Claude Code Plugins
+![RAprogramm Claude Code plugin marketplace](assets/social-preview.png)
 
 Personal Claude Code plugin marketplace. Add once, install plugins by name.
-
-![RAprogramm Claude Code plugin marketplace](assets/social-preview.png)
 
 [![Marketplace](https://img.shields.io/badge/Claude_Code-Marketplace-111111?style=flat-square)](https://code.claude.com/docs/en/plugins/create-marketplace)
 [![Validate Marketplace](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml/badge.svg)](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml)
