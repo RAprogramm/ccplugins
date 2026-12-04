@@ -3,6 +3,7 @@
 Personal Claude Code plugin marketplace. Add once, install plugins by name.
 
 [![Marketplace](https://img.shields.io/badge/Claude_Code-Marketplace-111111?style=flat-square)](https://code.claude.com/docs/en/plugins/create-marketplace)
+[![GitHub Pages](https://img.shields.io/badge/site-GitHub_Pages-24292f?style=flat-square&logo=github)](https://raprogramm.github.io/ccplugins/)
 [![Validate Marketplace](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml/badge.svg)](https://github.com/RAprogramm/ccplugins/actions/workflows/validate.yml)
 [![Plugins](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FRAprogramm%2Fccplugins%2Fmain%2F.claude-plugin%2Fmarketplace.json&query=%24.plugins.length&label=plugins&color=2ea44f&style=flat-square&cacheSeconds=300)](#available-plugins)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)

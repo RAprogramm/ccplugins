@@ -11,6 +11,9 @@ Thumbs.db
 # Local Claude settings
 .claude/settings.local.json
 
+# Local OpenCode settings
+.opencode/
+
 # Logs / temp
 *.log
 tmp/
