@@ -1,0 +1,97 @@
+# RAprogramm Claude Code Plugins
+
+Personal Claude Code plugin marketplace. Add once, install plugins by name.
+
+[![Marketplace](https://img.shields.io/badge/Claude_Code-Marketplace-111111?style=flat-square)](https://code.claude.com/docs/en/plugins/create-marketplace)
+[![Plugins](https://img.shields.io/badge/plugins-1-2ea44f?style=flat-square)](#available-plugins)
+[![Validate](https://img.shields.io/badge/manifest-marketplace.json-0969da?style=flat-square)](.claude-plugin/marketplace.json)
+
+## Quick Start
+
+Add the marketplace:
+
+```text
+/plugin marketplace add RAprogramm/ccplugins
+```
+
+Install a plugin:
+
+```text
+/plugin install <plugin>@ra
+```
+
+> [!NOTE]
+> `ra` is the marketplace name defined in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json). The repository name and marketplace name are intentionally different to keep install commands short.
+
+## Available Plugins
+
+| Plugin | Description | Source |
+| --- | --- | --- |
+| `halogen` | Run and manage the Halogen Flash server from Claude Code: status, start, stop, restart, switch, download, delete | [`RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo`](https://github.com/RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo) |
+
+## Install Halogen
+
+```text
+/plugin marketplace add RAprogramm/ccplugins
+/plugin install halogen@ra
+```
+
+## Marketplace Structure
+
+```text
+ccplugins/
+├── .claude-plugin/
+│   └── marketplace.json
+└── README.md
+```
+
+The marketplace catalog is intentionally lightweight. Plugins can live in this repository or in external repositories, including forks and third-party repos.
+
+## Adding a Plugin Entry
+
+Each entry in `.claude-plugin/marketplace.json` needs at least `name` and `source`.
+
+External GitHub repository:
+
+```json
+{
+  "name": "plugin-name",
+  "source": {
+    "source": "github",
+    "repo": "owner/repo"
+  },
+  "description": "What this plugin does"
+}
+```
+
+Subdirectory inside another repository:
+
+```json
+{
+  "name": "plugin-name",
+  "source": {
+    "source": "git-subdir",
+    "url": "https://github.com/owner/repo.git",
+    "path": "path/to/plugin"
+  },
+  "description": "What this plugin does"
+}
+```
+
+> [!TIP]
+> Keep the marketplace entry `name` aligned with the plugin's own `plugin.json` name.
+
+## Validation
+
+Validate the catalog before publishing changes:
+
+```bash
+claude plugin validate .
+```
+
+## References
+
+- [Create a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace)
+- [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference)
+- [Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+- [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace)
