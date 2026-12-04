@@ -11,7 +11,14 @@
         "source": "github",
         "repo": "RAprogramm/fork-Qwen3.8-Halogen-Flash-Strix-Halo"
       },
-      "description": "Run and manage the Halogen Flash server from Claude Code: status, start, stop, restart, switch, download, delete"
+      "description": "Run and manage the Halogen Flash server from Claude Code: status, start, stop, restart, switch, download, delete",
+      "category": "developer-tools",
+      "tags": [
+        "halogen",
+        "qwen",
+        "local-llm",
+        "server"
+      ]
     },
     {
       "name": "rustmanifest-review",
@@ -19,7 +26,14 @@
         "source": "github",
         "repo": "RAprogramm/RustManifest"
       },
-      "description": "Fact-based Rust code review with the RustManifest engine"
+      "description": "Fact-based Rust code review with the RustManifest engine",
+      "category": "code-review",
+      "tags": [
+        "rust",
+        "code-review",
+        "static-analysis",
+        "security"
+      ]
     }
   ]
 }

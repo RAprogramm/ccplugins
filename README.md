@@ -88,7 +88,7 @@ Subdirectory inside another repository:
 Validate the catalog before publishing changes:
 
 ```bash
-claude plugin validate .
+claude plugin validate . --strict
 ```
 
 ## References

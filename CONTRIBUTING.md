@@ -24,7 +24,9 @@ Edit `.claude-plugin/marketplace.json` and add an entry to the `plugins` array.
     "source": "github",
     "repo": "owner/repo"
   },
-  "description": "Short description of the plugin"
+  "description": "Short description of the plugin",
+  "category": "developer-tools",
+  "tags": ["tag1", "tag2"]
 }
 ```
 
@@ -38,7 +40,9 @@ Edit `.claude-plugin/marketplace.json` and add an entry to the `plugins` array.
     "url": "https://github.com/owner/repo.git",
     "path": "path/to/plugin"
   },
-  "description": "Short description of the plugin"
+  "description": "Short description of the plugin",
+  "category": "developer-tools",
+  "tags": ["tag1", "tag2"]
 }
 ```
 
@@ -51,7 +55,9 @@ Edit `.claude-plugin/marketplace.json` and add an entry to the `plugins` array.
     "source": "url",
     "url": "https://gitlab.com/owner/repo.git"
   },
-  "description": "Short description of the plugin"
+  "description": "Short description of the plugin",
+  "category": "developer-tools",
+  "tags": ["tag1", "tag2"]
 }
 ```
 
@@ -60,7 +66,7 @@ Edit `.claude-plugin/marketplace.json` and add an entry to the `plugins` array.
 Run validation before opening a pull request:
 
 ```bash
-claude plugin validate .
+claude plugin validate . --strict
 ```
 
 The GitHub Actions workflow also validates the marketplace manifest on pushes and pull requests.

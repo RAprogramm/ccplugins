@@ -8,7 +8,7 @@ Describe the marketplace change.
 
 ## Validation
 
-- [ ] `claude plugin validate .`
+- [ ] `claude plugin validate . --strict`
 - [ ] Plugin source is reachable
 - [ ] Entry `name` matches the plugin manifest name
 - [ ] Description is clear and accurate
