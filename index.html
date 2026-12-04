@@ -394,14 +394,27 @@
         '</article>';
     }
 
+    async function fetchMarketplaceJson() {
+      const paths = [MARKETPLACE_PATH, "./marketplace.json"];
+      let lastError = null;
+      for (const path of paths) {
+        try {
+          const response = await fetch(path, { cache: "no-store" });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return await response.json();
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error("Marketplace file not found");
+    }
+
     async function loadMarketplace() {
       const status = document.getElementById("plugin-status");
       const grid = document.getElementById("plugin-grid");
       const description = document.getElementById("marketplace-description");
       try {
-        const response = await fetch(MARKETPLACE_PATH, { cache: "no-store" });
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        const marketplace = await response.json();
+        const marketplace = await fetchMarketplaceJson();
         const plugins = Array.isArray(marketplace.plugins) ? marketplace.plugins : [];
         const marketplaceName = marketplace.name || FALLBACK_MARKETPLACE;
         if (marketplace.description) description.textContent = marketplace.description;

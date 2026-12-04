@@ -30,6 +30,9 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
+      - name: Prepare site
+        run: cp .claude-plugin/marketplace.json marketplace.json
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
